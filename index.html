@@ -199,6 +199,18 @@ body.m h1{font-size:21px}body.m .hb{gap:6px}body.m .pz{min-width:48px}
 .finp .sc{margin:0 0 16px;color:var(--mute);font-size:14px}
 .finp .again{max-width:320px}
 @keyframes finin{from{opacity:0;transform:translateY(16px)}}
+body:not(.m) main{max-width:clamp(960px,calc((100dvh - 300px) * 2.4 + 20px + 2 * max(4vw,12px)),2800px);padding-top:clamp(12px,2vh,28px)}
+body:not(.m) header{margin-bottom:10px}
+body:not(.m) .card{width:var(--cw,178px);padding:calc(var(--cw,178px)*.09) calc(var(--cw,178px)*.06) calc(var(--cw,178px)*.06);gap:calc(var(--cw,178px)*.03)}
+body:not(.m) .card i{width:calc(var(--cw,178px)*.4);height:calc(var(--cw,178px)*.4);font-size:calc(var(--cw,178px)*.245)}
+body:not(.m) .card b{font-size:calc(var(--cw,178px)*.09)}
+body:not(.m) .card span{font-size:calc(var(--cw,178px)*.07)}
+body:not(.m) .card small{font-size:calc(var(--cw,178px)*.062)}
+body:not(.m) .card em{width:calc(var(--cw,178px)*.13);height:calc(var(--cw,178px)*.13);line-height:calc(var(--cw,178px)*.13);font-size:calc(var(--cw,178px)*.075)}
+body:not(.m) .pick h2{font-size:clamp(22px,calc(var(--cw,178px)*.18),40px)}
+body:not(.m) .hb{flex:none}.cbb{white-space:nowrap}
+@media(max-width:1250px){body:not(.m) header p{display:none}}
+body:not(.m) .over{position:fixed;inset:0;z-index:40;border-radius:0}
 </style>
 </head>
 <body>
@@ -266,7 +278,7 @@ function resize(){
     const used=document.querySelector('header').offsetHeight+document.querySelector('.pad').offsetHeight+document.querySelector('.hint').offsetHeight+30+26;
     ch=Math.max(w*400/W,Math.min(innerHeight-used,w*620/W));H=Math.round(ch*W/w);ch=w*H/W;}
   GY=H-82;RX=W<700?110:170;
-  const d=Math.min(window.devicePixelRatio||1,2);cv.style.height=ch+'px';
+  let d=Math.min(window.devicePixelRatio||1,2);if(!mobile){d=Math.max(d,2);const mx=4.5e6/(w*ch);if(d*d>mx)d=Math.max(window.devicePixelRatio||1,Math.sqrt(mx));}cv.style.height=ch+'px';{const cw=Math.max(118,Math.min(mobile?178:250,(ch-120)*.714,(w-40)/3-14));scr.style.setProperty('--cw',cw.toFixed(1)+'px');}
   cv.width=Math.max(1,Math.round(w*d));cv.height=Math.max(1,Math.round(ch*d));scale=cv.width/W;}
 const ro=new ResizeObserver(resize);ro.observe(scr);addEventListener('resize',resize);resize();
 if(mobile)document.querySelector('.help').open=false;
@@ -344,7 +356,7 @@ setInterval(()=>{if(!ac||!MUS.on||S.state!=='play')return;
   const bpm=Math.min(150,100+12*diff()+(S.boss?10:0)),st=60/bpm/4;
   while(MUS.next<ac.currentTime+.12){playStep(MUS.step,MUS.bar,MUS.next);MUS.next+=st;MUS.step=(MUS.step+1)%16;if(!MUS.step)MUS.bar++;}},25);
 /* ---------- lógica ---------- */
-function start(){finEl.hidden=true;S.hatFly=null;S.tutor=null;S.tutMsg='';if(!prof.tut){startTut();return;}prof.games++;saveProf();sfx.start();overEl.hidden=true;document.body.classList.remove('over');musicStart();document.getElementById('pick').hidden=true;document.body.classList.remove('choose');Object.assign(S,{state:'play',fin:null,finPending:false,pxo:0,lost:[],kt:[],prow:0,press:0,auto:0,autoB:0,newAch:[],usedAb:false,bossHit:false,lastPerf:false,st:{y:{h:0,m:0,p:0},r:{h:0,m:0,p:0},b:{h:0,m:0,p:0},w:{h:0,m:0,p:0}},cause:'',maxC:0,mods:{},dpts:0,maxL:3,pendingMod:false,ab:null,pas:{},proj:[],bolts:[],freeze:0,pick:0,slow:0,shield:0,fury:0,wave:0,dist:0,run:0,t:0,speed:300,spawn:.7,trio:false,en:[],halves:[],parts:[],ft:[],score:0,bonus:0,combo:0,kills:0,perf:0,lives:3,cd:0,stun:0,sl:0,inv:0,lunge:0,shake:0,hs:0,overT:0,bw:0,phase:0,phaseStart:0,fade:1,boss:null,bossN:0,nextBoss:1000,banner:null});PERF=PERF0;openPick(true);}
+function start(){finEl.hidden=true;pickEl.hidden=true;pickMode='ab';document.body.classList.remove('choose','over');overEl.hidden=true;S.pendingMod=false;S.finPending=false;S.hatFly=null;S.tutor=null;S.tutMsg='';if(!prof.tut){startTut();return;}prof.games++;saveProf();sfx.start();overEl.hidden=true;document.body.classList.remove('over');musicStart();document.getElementById('pick').hidden=true;document.body.classList.remove('choose');Object.assign(S,{state:'play',fin:null,finPending:false,pxo:0,lost:[],kt:[],prow:0,press:0,auto:0,autoB:0,newAch:[],usedAb:false,bossHit:false,lastPerf:false,st:{y:{h:0,m:0,p:0},r:{h:0,m:0,p:0},b:{h:0,m:0,p:0},w:{h:0,m:0,p:0}},cause:'',maxC:0,mods:{},dpts:0,maxL:3,pendingMod:false,ab:null,pas:{},proj:[],bolts:[],freeze:0,pick:0,slow:0,shield:0,fury:0,wave:0,dist:0,run:0,t:0,speed:300,spawn:.7,trio:false,en:[],halves:[],parts:[],ft:[],score:0,bonus:0,combo:0,kills:0,perf:0,lives:3,cd:0,stun:0,sl:0,inv:0,lunge:0,shake:0,hs:0,overT:0,bw:0,phase:0,phaseStart:0,fade:1,boss:null,bossN:0,nextBoss:1000,banner:null});PERF=PERF0;openPick(true);}
 function spawnEnemy(x0,force){const d=diff();
   const nj=Math.min(.25,.1+.04*d)*(S.mods.ninjas?2.2:1);
   const c=force||((d>=.3||S.mods.ninjas)&&Math.random()<nj?'w':gcol());
@@ -434,7 +446,6 @@ function update(dt){
     const fz=S.freeze>0;S.freeze=Math.max(0,S.freeze-dt);
     for(const e of S.en){if(e.kb>0){const st=Math.min(e.kb,900*dt);e.x+=st;e.kb-=st;}if(fz){e.p+=dt*2;continue;}if(e.hang>0){e.hang-=dt;e.x-=S.speed*.12*dt;}else e.x-=S.speed*e.k*dt*(e.c==='w'&&S.pas.instinto?Math.max(.45,1-.25*S.pas.instinto.lvl):1);e.p+=dt*14;if(e.chg&&!e.chT&&e.x-RX<REACH+140){e.chT=.32;e.nc=other(e.c);sfx.tell();}if(e.chT>0){e.chT-=dt;if(e.chT<=0){e.c=e.nc;e.chT=-1;}}if(!e.gone&&e.x<RX+26)hurt(e);}
     S.en=S.en.filter(e=>!e.gone);
-    if(S.en.filter(e=>!e.gone&&e.x>RX&&e.x-RX<REACH).length>=3)S.press=(S.press||0)+dt;else{if(S.press>1.2&&S.lives>0)award('presion');S.press=0;}
     for(let i=1;i<S.en.length;i++){const m=S.en[i-1].x+GAP;if(S.en[i].x<m)S.en[i].x=m;}
     const b=S.boss;if(b&&!fz){b.x-=S.speed*.5*dt;b.p+=dt*9;
       if(b.kind===1&&b.x<W-40){b.vt-=dt;if(b.vt<=0){b.hidden=!b.hidden;b.vt=b.hidden?1.3:2.2+Math.random()*.8;if(b.hidden)burst(b.x,GY-110,'#cfd8ff',14,160);}}
@@ -804,7 +815,7 @@ function showOver(nb){if(S.state!=='over')return;const st=S.st;
 
 /* ---------- logros y desbloqueos ---------- */
 const ACH=[
-  {id:'presion',k:'圧',n:'Bajo presión',d:'Ten 3 enemigos a la vez dentro de tu zona de corte y sobrevive.',un:'kiai'},
+  {id:'presion',k:'圧',n:'Bajo presión',d:'Con dos enemigos dentro de tu zona a la vez, córtalos a los dos.',un:'kiai'},
   {id:'primer_jefe',k:'鬼',n:'Cazador de onis',d:'Derrota a tu primer jefe.',un:'dragon'},
   {id:'tormenta',k:'嵐',n:'Tormenta de acero',d:'Corta 5 enemigos en menos de 2 segundos.',un:'trueno'},
   {id:'sombra',k:'影',n:'Cazasombras',d:'Derrota a la Sombra de la Luna.',un:'humo'},
@@ -815,7 +826,7 @@ const ACH=[
   {id:'desnuda',k:'刀',n:'Hoja desnuda',d:'Supera la primera zona sin usar tu habilidad activa.',un:'disciplina'},
   {id:'ninjas',k:'忍',n:'Cazaninjas',d:'Corta 30 ninjas (en total, entre todas tus partidas).',un:'instinto'},
   {id:'intocable',k:'無',n:'Intocable',d:'Derrota a un jefe sin que te quite ningún sombrero durante el combate.',un:'guardia'},
-  {id:'mil',k:'千',n:'Mil tajos',d:'Corta 1000 enemigos en total.',un:'milcortes'},
+  {id:'mil',k:'千',n:'Cien tajos',d:'Corta 100 enemigos en una sola partida.',un:'milcortes'},
   {id:'tinta',k:'墨',n:'Maestro de la tinta',d:'Derrota a un jefe con el modificador Tinta.',un:'salpicadura'},
   {id:'filo',k:'一',n:'Al filo',d:'Derrota a un jefe con el modificador Un solo sombrero.',un:'aliento'},
   {id:'cuatro',k:'四',n:'Los cuatro señores',d:'Derrota a los cuatro jefes distintos (en total).',un:'cuatro'}];
@@ -833,7 +844,8 @@ function nextToast(){if(tBusy||!tq.length)return;const a=tq.shift();tBusy=true;
 function trackKill(e,perf){if(S.tutor)return;prof.kills++;if(e.c==='w'&&!e.snow)prof.ninjas++;
   S.kt=(S.kt||[]).filter(t=>S.t-t<2);S.kt.push(S.t);if(S.kt.length>=5)award('tormenta');
   S.prow=perf?(S.prow||0)+1:0;if(S.prow>=5)award('resonancia');
-  if(prof.kills>=1000)award('mil');if(prof.ninjas>=30)award('ninjas');if(perf&&S.perf+1>=10)award('ojo');if(S.maxC>=25)award('racha');
+  if(S.kills>=100)award('mil');
+  if(e.pressMark)award('presion');else if(e.x-RX<REACH){const o=S.en.find(x=>x!==e&&!x.gone&&x.x>RX-10&&x.x-RX<REACH);if(o)o.pressMark=true;}if(prof.ninjas>=30)award('ninjas');if(perf&&S.perf+1>=10)award('ojo');if(S.maxC>=25)award('racha');
   if(prof.kills%25===0)saveProf();}
 function achBoss(b){award('primer_jefe');prof.kinds[b.kind]=1;if(Object.keys(prof.kinds).length>=4)award('cuatro');
   if(!S.bossHit)award('intocable');S.lastPerf=false;if(b.kind===1)award('sombra');if(S.lives<=1)award('borde');if(S.mods.bn)award('tinta');if(S.mods.filo)award('filo');saveProf();}
